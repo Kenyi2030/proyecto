@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Plantas Bioindicadoras</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Montserrat', sans-serif; background: #f0fff0; color: #2e4d2e; }
+
+    header {
+      background: linear-gradient(90deg, #56ab2f, #a8e063);
+      padding: 60px 20px;
+      text-align: center;
+      color: white;
+    }
+    header h1 { font-size: 3em; margin-bottom: 10px; }
+    header p { font-size: 1.1em; font-weight: 300; }
+
+    .intro-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      padding: 30px;
+      background: #e7ffe7;
+    }
+
+    .nav-card {
+      text-align: center;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+      cursor: pointer;
+      transition: transform 0.28s;
+      background: white;
+      width: 230px;
+    }
+    .nav-card:nth-child(odd) { transform: rotate(-3deg); }
+    .nav-card:nth-child(even) { transform: rotate(2deg); }
+    .nav-card:hover { transform: scale(1.05) rotate(0deg); }
+    .nav-card img { width: 100%; height: 160px; object-fit: cover; display:block; }
+    .nav-card h3 { padding: 12px; background: #6fbf73; color: white; font-size: 1.05em; }
+
+    /* SECCIONES */
+    section { display: none; padding: 40px 18px; min-height: 80vh; color: white; }
+    section.active { display: block; animation: fadeIn 0.5s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(18px);} to {opacity: 1; transform: translateY(0);} }
+
+    .content-card {
+      background: rgba(255,255,255,0.06);
+      padding: 22px;
+      border-radius: 12px;
+      max-width: 980px;
+      margin: 14px auto 30px auto;
+      color: white;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    }
+
+    /* Galería */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .photo-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .photo-item img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s;
+    }
+    .photo-item:hover img { transform: scale(1.05); }
+    .photo-item p {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      background: rgba(0,0,0,0.6);
+      color: #fff;
+      text-align: center;
+      padding: 8px;
+      font-weight: 700;
+      border-radius: 0 0 10px 10px;
+      margin: 0;
+    }
+
+    /* Planta: sección individual - CORREGIDO para legibilidad */
+    .plant-card {
+      background: #ffffff;       /* fondo blanco para que el texto se lea */
+      padding: 20px;
+      border-radius: 12px;
+      color: #2e4d2e;           /* texto verde oscuro */
+      max-width: 900px;
+      margin: 14px auto 30px;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+    }
+    .plant-card h2 {
+      color: #1b5e20;           /* título en verde más fuerte */
+      margin-bottom: 12px;
+    }
+    .plant-card p { line-height: 1.6; }
+    .plant-card .content-images {
+      margin-top: 14px;
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+    .plant-card .content-images img {
+      width: 45%;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+    .back-gallery {
+      display:inline-block;
+      margin-top: 14px;
+      padding: 9px 14px;
+      background: rgba(0,0,0,0.45);
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .back-gallery:hover { background: rgba(0,0,0,0.65); }
+
+    /* Curiosidades */
+    #curiosidades { background: linear-gradient(120deg,#4207f6,#0dc3f0); color:white; }
+    .curiosidades-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .curio-card {
+      background: rgba(255,255,255,0.12);
+      padding: 16px;
+      border-radius: 12px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+      color: white;
+    }
+    .curio-card h3 { margin-top: 0; color:#fff; }
+    .curio-card p, .curio-card ul, .curio-card li { color: #f7f7f7; line-height: 1.5; font-size: 0.98rem; }
+
+    footer { text-align:center; padding: 18px; background: linear-gradient(90deg,#56ab2f,#4caf50); color:white; margin-top:30px; }
+
+    .back-btn {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      padding: 10px 16px;
+      background: rgba(0,0,0,0.5);
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      z-index: 1200;
+    }
+    .back-btn:hover { background: rgba(0,0,0,0.75); }
+
+    /* Backgrounds for sections */
+    #introSec { background: linear-gradient(120deg,#56ab2f,#a8e063); }
+    #queSon { background: linear-gradient(120deg,#2c5364,#203a43,#0f2027); }
+    #objetivos { background: linear-gradient(120deg,#ff512f,#dd2476); }
+    #importancia { background: linear-gradient(120deg,#373b44,#4286f4); }
+    #tipos { background: linear-gradient(120deg,#11998e,#38ef7d); }
+    #fotos { background: linear-gradient(120deg,#8360c3,#2ebf91); }
+
+    /* Responsive small tweaks */
+    @media (max-width:640px) {
+      header { padding: 36px 12px; }
+      .nav-card { width: 180px; }
+      .photo-item img { height: 120px; }
+      .plant-card .content-images img { width: 100%; }
+    }
+
+    #importancia {
+  padding: 40px;
+  background: #8376aa;
+}
+
+#importancia h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #000000;
+}
+
+.importancia-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: rgb(38, 2, 76);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card h3 {
+  color: #0b5eee;
+  margin-bottom: 10px;
+}
+
+.card ul {
+  margin-left: 20px;
+}
+
+.card li {
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+/* Estilos Tipos */
+#tipos {
+  padding: 60px 20px;
+  background: #f3f9f3;
+  text-align: center;
+}
+
+#tipos h2 {
+  font-size: 2em;
+  margin-bottom: 30px;
+  color: #0aa3b4;
+}
+
+.tipos-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.tipo-card {
+  background: rgb(90, 5, 156);
+  border-radius: 15px;
+  padding: 20px;
+  text-align: left;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tipo-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+.tipo-card h3 {
+  color: #ff00fb;
+  margin-bottom: 10px;
+}
+
+.tipo-card p {
+  margin: 5px 0;
+  line-height: 1.5;
+}
+
+
+.tipos-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.tipo-card {
+  background: #8a06e2;
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.tipo-img {
+  width: 100px;          /* Tamaño pequeño */
+  height: 100px;         /* Proporción cuadrada */
+  object-fit: cover;     /* Ajuste sin deformar */
+  border-radius: 8px;    /* Bordes redondeados */
+  margin-bottom: 10px;   /* Separación del texto */
+}
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🌿 Plantas Bioindicadoras</h1>
+    <p>Aprendamos todos los detalles de las plantas bioindicadoras</p>
+  </header>
+
+  <!-- INTRO -->
+  <section id="introSec" class="active">
+    <div class="content-card">
+      <h2>Bienvenido</h2>
+      <p>Selecciona una sección para comenzar a aprender :D </p>
+    </div>
+
+    <div class="intro-nav">
+      <div class="nav-card" onclick="showSection('fotos')">
+        <img src="https://media.giphy.com/media/d9Hhu2N1KTF0uW76WQ/giphy.gif" alt="Galería GIF">
+        <h3>Galería</h3>
+      </div>
+
+      <div class="nav-card" onclick="showSection('queSon')">
+        <img src="https://media.giphy.com/media/hUFVvUdVMNRrbTQ6ZS/giphy.gif" alt="¿Qué son? GIF">
+        <h3>¿Que buscamos?</h3>
+      </div>
+
+      <div class="nav-card" onclick="showSection('curiosidades')">
+        <img src="https://media.giphy.com/media/xUA7aOIFDR4ZgqLy8w/giphy.gif" alt="Curiosidades GIF">
+        <h3>Curiosidades</h3>
+      </div>
+
+      <div class="nav-card" onclick="showSection('objetivos')">
+        <img src="https://media.giphy.com/media/44VaZ0yMh1wKHDsdPm/giphy.gif" alt="Objetivos GIF">
+        <h3>Objetivos</h3>
+      </div>
+
+      <div class="nav-card" onclick="showSection('tipos')">
+        <img src="https://media.giphy.com/media/1iLVjz6PbgRuOOxa/giphy.gif" alt="Tipos GIF">
+        <h3>Tipos</h3>
+      </div>
+
+      <div class="nav-card" onclick="showSection('importancia')">
+        <img src="https://media.giphy.com/media/IbsQ8L4PTQ53SH7FnL/giphy.gif" alt="Importancia GIF">
+        <h3>Importancia</h3>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="queSon">
+    <div class="content-card">
+      <h2>¿Qué buscamos con nuestro proyecto?</h2>
+      <p>El presente proyecto tiene como finalidad implementar el uso de plantas bioindicadoras como una herramienta para la evaluación ambiental en contextos locales, tomando como referencia la región de Cundinamarca, particularmente el municipio de Tocancipá. La propuesta parte de la necesidad de contar con mecanismos accesibles, confiables y sostenibles que permitan identificar cambios en el aire, el agua y el suelo, provocados por la creciente actividad industrial y urbana de la zona<br>
+
+
+En ese proyecto pretende articular ciencia, educación y participación ciudadana en torno a la bioindicación ambiental. A través de la identificación y monitoreo de especies sensibles, se espera obtener datos relevantes sobre la calidad ambiental, sensibilizar a la comunidad sobre la importancia del equilibrio ecológico y aportar a la construcción de soluciones sostenibles que garanticen un entorno saludable para las generaciones presentes y futuras.</p>
+      <div class="content-images">
+        
+       
+      </div>
+    </div>
+  </section>
+
+<!-- Objetivos -->
+<section id="objetivos">
+  <div class="content-card">
+    <h2>Objetivos de las plantas bioindicadoras</h2>
+    <p>
+      Las plantas bioindicadoras son especies vegetales cuya presencia, ausencia,
+      abundancia o estado fisiológico permiten reconocer las condiciones ambientales
+      de un determinado lugar. Ya que funcionan como “sensores naturales”,
+    </p>
+    <p>Los objetivos principales de las plantas bioindicadoras se pueden describir de la siguiente manera:</p>
+    <ol>
+      <li>
+        <b>Evaluar la calidad ambiental:</b> Uno de los objetivos esenciales es medir el
+        estado de los componentes del ambiente: aire, agua y suelo. Ciertas especies de
+        líquenes, por ejemplo, son muy sensibles a la contaminación atmosférica causada
+        por dióxido de azufre, por lo que su ausencia en un área urbana indica un aire
+        con altos niveles de polución.
+      </li>
+      <li>
+        <b>Detectar contaminación y sustancias tóxicas:</b> Otro objetivo es servir como
+        indicadores de la presencia de contaminantes específicos. Por ejemplo, la cola de
+        caballo (<i>Equisetum spp.</i>) y el girasol (<i>Helianthus annuus</i>) son capaces
+        de acumular metales pesados como plomo y cadmio en sus tejidos, lo que permite
+        identificar su presencia en el suelo.
+      </li>
+      <li>
+        <b>Monitorear cambios en los ecosistemas:</b> Las plantas bioindicadoras permiten
+        reconocer procesos de transformación en los ecosistemas, tanto de origen natural
+        como antrópico. 
+      </li>
+      <li>
+        <b>Predecir impactos ambientales:</b> Otro de los objetivos es anticipar posibles
+        daños ecológicos. Cuando ciertas especies empiezan a presentar síntomas como
+        clorosis (amarillamiento de las hojas), necrosis o deformaciones, pueden estar
+        revelando la presencia de contaminantes.
+      </li>
+    </ol>
+  </div>
+</section>
+
+
+
+ <section id="importancia">
+  <h2>Importancia de las Plantas Bioindicadoras</h2>
+  <div class="importancia-container">
+
+    <!-- Diente de León -->
+    <div class="card">
+      <h3>Diente de león</h3>
+      <p>El diente de león es conocido por su resistencia y su capacidad para prosperar en una variedad de condiciones, pero sus preferencias nos dan pistas muy claras:</p>
+      <ul>
+        <li><b>Suelos Compactados:</b> Este es uno de los indicadores más fuertes del diente de león. Su larga y gruesa raíz pivotante es capaz de penetrar suelos duros y compactados donde otras plantas tendrían dificultades. </b> 
+      </ul>
+    </div>
+
+    <!-- Ortiga -->
+    <div class="card">
+      <h3>Ortiga</h3>
+      <p>La ortiga (<i>Urtica dioica</i>) es una planta muy particular y un bioindicador muy fiable.:</p>
+      <ul>
+        <li><b>Exceso de Nitrógeno:</b> Este es el principal indicador de la ortiga. Las ortigas son plantas nitrófilas, lo que significa que prosperan en suelos con altos niveles de nitrógeno disponible. </li>
+        <li><b>pH del Suelo:</b> Prefieren suelos neutros o ligeramente alcalinos, no excesivamente ácidos.</li>
+      </ul>
+    </div>
+
+    <!-- Helecho -->
+    <div class="card">
+      <h3>Helecho</h3>
+      <p>Lo que un helecho bioindica depende mucho de la especie, pero en general:</p>
+      <ul>
+        <li><b>Humedad y Sombra:</b> Prefieren ambientes húmedos y con sombra o semisombra. Su presencia indica que el área no sufre de sequía prolongada.</li>
+        <li><b>Suelos Ricos en Materia Orgánica:</b> Prosperan en suelos con abundante materia orgánica descompuesta.</li>
+        <li><b>pH del Suelo:</b> Algunas especies toleran suelos ácidos, otras prefieren neutros o alcalinos.</li>
+
+      </ul>
+    </div>
+
+    <!-- Lavanda -->
+    <div class="card">
+      <h3>Lavanda</h3>
+      <p>La lavanda es resistente y adaptable, pero tiene preferencias claras:</p>
+      <ul>
+        <li><b>Suelos Bien Drenados:</b> Odia el encharcamiento. Su presencia indica excelente drenaje.</li>
+        <li><b>Suelos Pobres o Moderadamente Fértiles:</b> Prefiere suelos con poca materia orgánica y bajos en nitrógeno.</li>
+        <li><b>Exposición al Sol:</b> Ama el sol, necesita muchas horas de luz solar directa.</li>
+   
+      </ul>
+    </div>
+
+    <!-- Sauco -->
+    <div class="card">
+      <h3>Sauco</h3>
+      <p>El sauco (<i>Sambucus nigra</i>) es adaptable, pero suele indicar:</p>
+      <ul>
+        <li><b>Humedad y Suelos Húmedos:</b> Común en bordes de ríos, arroyos y áreas con agua subterránea alta.</li>
+        <li><b>Riqueza del Suelo:</b> Indica suelos fértiles, especialmente ricos en nitrógeno.</li>
+        <li><b>Tolerancia a Diferentes Condiciones:</b> Puede crecer en variados suelos, prefiriendo neutros o ligeramente alcalinos.</li>
+        
+      </ul>
+    </div>
+
+    <!-- Musgos -->
+    <div class="card">
+      <h3>Musgos</h3>
+      <p>Los musgos son bioindicadores maravillosos, sensibles a su entorno inmediato:</p>
+      <ul>
+        <li><b>Humedad Constante:</b> Necesitan humedad continua para sobrevivir. Su presencia indica suelos húmedos o acceso a agua subterránea.</li>
+        <li><b>Sombra o Semisombra:</b> Prefieren lugares protegidos de la luz solar directa.</li>
+        <li><b>Calidad del Aire:</b> Son sensibles a la contaminación atmosférica, especialmente ácida.</li>
+      
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+  </section>
+
+  
+<section id="tipos" class="section">
+  <h2>Tipos de Plantas Bioindicadoras</h2>
+  <div class="tipos-container">
+    
+    
+    <div class="tipo-card">
+      <h3>🌿 Ortiga (<i>Urtica dioica</i>)</h3>
+      <img src="Imagenes/Ortiga.jpg" alt="Ortiga" class="tipo-img">
+      <p><strong>Tipo:</strong> Planta nitrófila → bioindicadora de nutrientes.</p>
+      <p><strong>Qué indica:</strong> Suelos ricos en <em>nitrógeno</em>, húmedos y fértiles.</p>
+    </div>
+
+    <div class="tipo-card">
+      <h3>🌳 Sauco (<i>Sambucus nigra</i>)</h3>
+      <img src="Imagenes/Sauco.jpg" alt="Sauco" class="tipo-img">
+      <p><strong>Tipo:</strong> Arbusto bioindicador de fertilidad y humedad.</p>
+      <p><strong>Qué indica:</strong> Suelos con <em>alta disponibilidad de nutrientes</em> y presencia de <em>agua subterránea</em> o retención de humedad.</p>
+    </div>
+
+    <div class="tipo-card">
+      <h3>🌱 Helecho</h3>
+      <img src="Imagenes/Helecho.jpg" alt="Helecho" class="tipo-img">
+      <p><strong>Tipo:</strong> Planta bioindicadora de humedad y sombra.</p>
+      <p><strong>Qué indica:</strong> Ambientes <em>húmedos</em>, con suelos ricos en <em>materia orgánica</em>, generalmente a la <em>sombra o semisombra</em>.</p>
+    </div>
+
+    <div class="tipo-card">
+      <h3>💜 Lavanda (<i>Lavandula sp.</i>)</h3>
+      <img src="Imagenes/Lavanda.jpg" alt="Lavanda" class="tipo-img">
+      <p><strong>Tipo:</strong> Planta xerófila → bioindicadora de drenaje y fertilidad baja.</p>
+      <p><strong>Qué indica:</strong> Suelos <em>bien drenados</em>, pobres o moderadamente fértiles, con <em>plena exposición solar</em>.</p>
+    </div>
+
+    <div class="tipo-card">
+      <h3>🌼 Diente de león (<i>Taraxacum officinale</i>)</h3>
+      <img src="Imagenes/Dt leon.jpg" alt="Diente de león" class="tipo-img">
+      <p><strong>Tipo:</strong> Planta ruderal → bioindicadora de compactación y fertilidad baja.</p>
+      <p><strong>Qué indica:</strong> Suelos <em>compactados</em> o pobres en <em>nitrógeno</em>, zonas con <em>mucha luz solar</em>.</p>
+    </div>
+
+    <div class="tipo-card">
+      <h3>🍃 Musgo (Briófitas)</h3>
+      <img src="Imagenes/musgo.jpg" alt="Musgo" class="tipo-img">
+      <p><strong>Tipo:</strong> Criptógama → bioindicadora de humedad y calidad ambiental.</p>
+      <p><strong>Qué indica:</strong> Suelos y superficies con <em>humedad constante</em> y <em>sombra</em>. También reflejan la <em>calidad del aire</em>, ya que son sensibles a la contaminación.</p>
+    </div>
+
+  </div>
+</section>
+
+
+  </div>
+</section>
+
+  <section id="fotos">
+    <div class="content-card">
+      <h2>Galería Fotográfica</h2>
+      <div class="photo-grid">
+        <div class="photo-item" onclick="showSection('sauco')">
+          <img src="Imagenes/Sauco.jpg" alt="Sauco">
+          <p>Sauco</p>
+        </div>
+        <div class="photo-item" onclick="showSection('musgo')">
+          <img src="Imagenes/musgo.jpg" alt="Musgo">
+          <p>Musgo</p>
+        </div>
+        <div class="photo-item" onclick="showSection('diente')">
+          <img src="Imagenes/Dt leon.jpg" alt="Diente de león">
+          <p>Diente de león</p>
+        </div>
+        <div class="photo-item" onclick="showSection('ortiga')">
+          <img src="Imagenes/Ortiga.jpg" alt="Ortiga">
+          <p>Ortiga</p>
+        </div>
+        <div class="photo-item" onclick="showSection('helecho')">
+          <img src="Imagenes/Helecho.jpg" alt="Helecho">
+          <p>Helecho</p>
+        </div>
+        <div class="photo-item" onclick="showSection('lavanda')">
+          <img src="Imagenes/Lavanda.jpg" alt="Lavanda">
+          <p>Lavanda</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ 
+
+  <section id="sauco" class="plant-card" style="display:none;">
+    <h2>Proyecto PB - Sauco</h2>
+    <p>
+      <strong>Reino:</strong> Plantae (Plantas)<br>
+      <strong>División:</strong> Magnoliophyta (Plantas con flor)<br>
+      <strong>Clase:</strong> Magnoliopsida (Dicotiledóneas)<br>
+      <strong>Orden:</strong> Dipsacales<br>
+      <strong>Familia:</strong> Adoxaceae<br>
+      <strong>Género:</strong><i> Sambucus</i><br>
+      <strong>Especie:</strong><i> Sambucus nigra (Sauco negro o común)</i>
+    </p>
+    <div class="content-images">
+      <img src="https://inaturalist-open-data.s3.amazonaws.com/photos/14885996/large.jpeg" alt="Foto Sauco">
+    </div>
+    <a href="#" class="back-gallery" onclick="showSection('fotos')">⬅ Volver a Galería</a>
+  </section>
+
+  <section id="musgo" class="plant-card" style="display:none;">
+    <h2>Proyecto PB - Musgo</h2>
+    <p>
+      <strong>Reino:</strong> Plantae<br>
+      <strong>División:</strong> Bryophyta<br>
+      <strong>Clase:</strong> Bryopsida<br>
+      <strong>Orden:</strong> Bryales<br>
+      <strong>Familia:</strong> Bryaceae<br>
+      <strong>Género:</strong><i> Bryum</i><br>
+      <strong>Especie:</strong><i> Bryum caespiticium</i>
+    </p>
+    <div class="content-images">
+      <img src="https://lacasadelassetas.com/blog/wp-content/uploads/2024/05/musgo.jpg" alt="Foto Musgo">
+    </div>
+    <a href="#" class="back-gallery" onclick="showSection('fotos')">⬅ Volver a Galería</a>
+  </section>
+
+  <section id="diente" class="plant-card" style="display:none;">
+    <h2>Proyecto PB - Diente de León</h2>
+    <p>
+      <strong>Reino:</strong>Plantae (Plantas).<br>
+      <strong>División/Filo:</strong> Magnoliophyta (Angiospermas o plantas con flor).<br>
+      <strong>Clase:</strong> Magnoliopsida (Dicotiledóneas).<br>
+      <strong>Orden:</strong> Asterales.<br>
+      <strong>Familia:</strong> Asteraceae (Familia de los ásteres o girasoles). Es una familia muy numerosa que incluye plantas con flores agrupadas en densos racimos que parecen una sola flor.<br>
+      <strong>Género:</strong> <i>Taraxacum. El término Taraxacum proviene del árabe "ṭaraḵšaqūn", aplicado a plantas de este género.</i><br>
+      <strong>Especie:</strong><i> officinale. Este epíteto significa "de venta en herbarios" o "oficial", indicando que la planta tiene usos medicinales.</i>
+    </p>
+    <div class="content-images">
+      <img src="https://herbario.istmas.edu.ec/wp-content/uploads/2022/05/Diente-de-leon-scaled.jpg" alt="Foto Diente de León">
+    </div>
+    <a href="#" class="back-gallery" onclick="showSection('fotos')">⬅ Volver a Galería</a>
+  </section>
+
+  <section id="ortiga" class="plant-card" style="display:none;">
+    <h2>Proyecto PB - Ortiga</h2>
+    <p>
+      <strong>Reino:</strong> Plantae<br>
+      <strong>División:</strong> Magnoliophyta (Plantas con flores)<br>
+      <strong>Clase:</strong> Magnoliopsida (Dicotiledóneas)<br>
+      <strong>Orden:</strong> Rosales (Plantas como rosas, moreras y ortigas)<br>
+      <strong>Familia:</strong><i> Urticaceae (Familia de las ortigas)</i><br>
+      <strong>Género:</strong><i>Urtica</i>
+    </p>
+    <div class="content-images">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Brennnessel_1.JPG/1024px-Brennnessel_1.JPG" alt="Foto Ortiga">
+    </div>
+    <a href="#" class="back-gallery" onclick="showSection('fotos')">⬅ Volver a Galería</a>
+  </section>
+
+  <section id="helecho" class="plant-card" style="display:none;">
+    <h2>Proyecto PB - Helecho</h2>
+    <p>
+      <strong>Reino:</strong> Plantae<br>
+      <strong>División:</strong> Magnoliophyta (plantas con flor)<br>
+      <strong>Clase:</strong> Magnoliopsida (dicotiledóneas)<br>
+      <strong>Orden:</strong> Dipsacales<br>
+      <strong>Familia:</strong> Adoxaceae<br>
+      <strong>Género:</strong> <i>Sambucus</i><br>
+      <strong>Especie:</strong> <i>Sambucus nigra</i>
+    </p>
+    <div class="content-images">
+      <img src="https://alsolarvivero.com/cdn/shop/files/Imagen22.jpg?v=1745418516&width=600" alt="Foto Helecho">
+    </div>
+    <a href="#" class="back-gallery" onclick="showSection('fotos')">⬅ Volver a Galería</a>
+  </section>
+
+  <section id="lavanda" class="plant-card" style="display:none;">
+    <h2>Proyecto PB - Lavanda</h2>
+    <p>
+      <strong>Reino:</strong> Plantae<br>
+      <strong>División:</strong> Magnoliophyta<br>
+      <strong>Clase:</strong> Magnoliopsida<br>
+      <strong>Orden:</strong> Lamiales<br>
+      <strong>Familia:</strong> Lamiaceae<br>
+      <strong>Género:</strong><i> Lavandula</i><br>
+      <strong>Especie:</strong><i> Lavandula angustifolia (la lavanda común)</i>
+    </p>
+    <div class="content-images">
+      <img src="https://cdn0.ecologiaverde.com/es/posts/7/9/0/12_tipos_de_lavanda_2097_orig.jpg" alt="Foto Lavanda">
+    </div>
+    <a href="#" class="back-gallery" onclick="showSection('fotos')">⬅ Volver a Galería</a>
+  </section>
+
+
+  <section id="curiosidades">
+    <div class="content-card">
+      <h2>Curiosidades</h2>
+      <div class="curiosidades-grid">
+        <div class="curio-card">
+          <h3>Diente de León</h3>
+          <p>En muchas culturas, la planta diente de león tiene un simbolismo asociado con la fortaleza y la persistencia. Esto se debe a su capacidad para crecer en casi cualquier entorno y su habilidad para dispersar sus semillas a largas distancias con el viento. En algunas tradiciones, los dientes de león se utilizan en ceremonias para representar la transformación y la renovación.</p>
+          
+        </div>
+
+        <div class="curio-card">
+          <h3>Ortiga</h3>
+          <p>Ortiga sirve para combatir la artritis y el reumatismo. En la práctica, consiste en azotar la espalda o las articulaciones doloridas con un ramillete de ortigas frescas, y por tanto urticantes. El tratamiento, un tanto desagradable, no tarda en proporcionar un alivio notable. Es una técnica usada en todo el mundo, especialmente en zonas templadas (las ortigas tropicales hacen demasiado daño).</p>
+          
+        </div>
+
+        <div class="curio-card">
+          <h3>Musgo</h3>
+          <ul>
+            <li>Los musgos son especies de crecimiento muy lento, por lo tanto, cualquier intervención o daño, tardaría años en repararse.</li>
+            <li>Hay 38 especies de musgo que están en algún grado de amenaza.</li>
+            <li>Un kilo de musgo puede tardar hasta 7 años en regenerarse.</li>
+            <li>El musgo retiene el agua durante las sequías, previene la erosión de los suelos y contribuye a regular los ecosistemas.</li>
+          
+          </ul>
+        </div>
+
+        <div class="curio-card">
+          <h3>Lavanda</h3>
+          <ul>
+            <li>En el Antiguo Egipto, la lavanda se usaba en el proceso de momificación.</li>
+            <li>El color lavanda lleva el nombre de “lavandula angustifolia”, la especie más cultivada de la familia de las lavandas.</li>
+            <li>En realidad, hay 39 especies diferentes de la planta de lavanda, con hasta 400 variedades en todo el mundo. A pesar del pensamiento popular, la lavanda no solo viene en azul o morado, sino que puede venir en tonos de rosa, blanco e incluso verde.</li>
+           
+          </ul>
+        </div>
+
+        <div class="curio-card">
+          <h3>Sauco</h3>
+          <p>Saúco, el árbol mágico por tradición. El saúco es una especie misteriosa con orígenes muy antiguos. La tradición folclórica, sobre todo la del norte de Europa, le atribuía hasta siete virtudes mágicas, una para cada parte de la planta.</p>
+          <p>Las ramitas jóvenes y largas de la baya del saúco están llenas de una médula blanda que es muy fácil de vaciar para hacer tubos vegetales que pueden servir como flautas rudimentarias.</p>
+       
+        </div>
+
+        <div class="curio-card">
+          <h3>Helecho</h3>
+          <ul>
+            <li>Se cree que surgieron hace más de 300 millones de años.</li>
+            <li>Algunas hojas de helechos han quedado petrificadas en fósiles.</li>
+            <li>Los helechos no tienen flores, frutos ni semillas.</li>
+            <li>Tienen raíces, tallos y hojas.</li>
+            <li>La parte visible de la planta consta solo de hojas, conocidas como frondas.</li>
+        
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <a href="#" class="back-btn" onclick="showSection('introSec')">⬅ Volver al inicio</a>
+
+  <footer>
+    © 2025 - Plantas Bioindicadoras 1102 | Proyecto Escolar
+  </footer>
+
+  <script>
+    // showSection: oculta todas las secciones y muestra la solicitada
+    function showSection(id) {
+      document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('active');
+
+      // hide individual plant-card sections that use style display (for compatibility)
+      document.querySelectorAll('.plant-card').forEach(pc => pc.style.display = 'none');
+
+      // If it's a plant id that uses .plant-card, show it with display:block
+      const plantIds = ['sauco','musgo','diente','ortiga','helecho','lavanda'];
+      if (plantIds.includes(id)) {
+        const target = document.getElementById(id);
+        if (target) target.style.display = 'block';
+      }
+
+      // scroll to top of page for better UX
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Inicializar: mostrar introSec al cargar
+    document.addEventListener('DOMContentLoaded', () => {
+      showSection('introSec');
+    });
+  </script>
+</body>
+</html>
+
+
